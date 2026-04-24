@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IoT Dashboard</title>
+</head>
+<body>
+
+<h1>🔥 IoT Fire Monitoring</h1>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Temperature</th>
+      <th>Humidity</th>
+      <th>Time</th>
+    </tr>
+  </thead>
+  <tbody id="dataTable"></tbody>
+</table>
+
+<script>
+async function loadData() {
+  const res = await fetch("/data")
+  const data = await res.json()
+
+  let html = ""
+
+  data.forEach(item => {
+    html += `
+      <tr>
+        <td>${item.temperature}</td>
+        <td>${item.humidity}</td>
+        <td>${item.created_at}</td>
+      </tr>
+    `
+  })
+
+  document.getElementById("dataTable").innerHTML = html
+}
+
+// load lần đầu
+loadData()
+
+// cập nhật mỗi 2 giây
+setInterval(loadData, 2000)
+</script>
+
+</body>
+</html>
